@@ -10,17 +10,22 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <title>Dhiyan Muhammed | About</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="cyber.css?v=20261111">
+    <link rel="stylesheet" href="cyber.css?v=20261220m">
     <meta name="description" content="Dhiyan Muhammed M P — cybersecurity professional and backend developer. Explore security projects, technical skills, and an interactive command terminal.">
 </head>
 
 <body class="page-about">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <canvas id="matrix" aria-hidden="true"></canvas>
+    <canvas id="spaceship-canvas" data-deck="observatory" aria-hidden="true"></canvas>
+    <div class="cosmic-telemetry" aria-hidden="true">
+        <strong>DECK 02 · OBSERVATION DECK</strong>
+        <span class="sep">/</span>
+        <span id="deck-distance">CORRIDOR Z: 0.0m</span>
+    </div>
 
     <header class="site-header">
         <div class="dynamic-island" data-island>
-            <a href="index.html" class="island-brand">[DHIYAN]</a>
+            <a href="index.html" class="island-brand">DHIYAN</a>
 
             <nav id="siteNav" class="site-nav" aria-label="Primary">
                 <a href="index.html" class="nav-link" aria-label="Home">
@@ -86,21 +91,14 @@
             <div class="info-columns">
                 <div class="info-block">
                     <p class="terminal-label">[BACKGROUND]</p>
-                    <p>I am a cybersecurity professional and backend developer currently completing my Bachelor of
-                        Computer
-                        Applications (BCA) at Lovely Professional University.</p>
-                    <p>My approach bridges offensive security and secure software engineering. I focus on understanding
-                        vulnerabilities at code level and building resilient backends with Python, FastAPI, and SQL.</p>
+                    <p>I am a Security Engineer currently pursuing my <strong>MSc in Data Science at CUSAT (Cochin University of Science and Technology), Kochi</strong>, after completing my <strong>BCA Honours in Cybersecurity</strong> at Lovely Professional University (2023–2026).</p>
+                    <p>My work bridges offensive security, applied machine learning, and systems engineering—from writing raw POSIX socket servers in C and SHA-256 integrity monitors to building FastAPI backends and ML-powered phishing defenses.</p>
                 </div>
 
                 <div class="info-block">
                     <p class="terminal-label">[CURRENT OPERATIONS]</p>
-                    <p>&gt; <strong>Continuous Training:</strong> Active TryHackMe Premium member, regularly running
-                        red-team
-                        scenarios and refining penetration testing workflows.</p>
-                    <p>&gt; <strong>Open Source:</strong> Preparing documentation and contributions for Google Summer of
-                        Code
-                        (GSoC).</p>
+                    <p>&gt; <strong>Research:</strong> Exploring post-quantum cryptography, API security hardening, and automated threat detection. Published a project review paper on <strong>Zenodo (May 2026)</strong>.</p>
+                    <p>&gt; <strong>Hands-on Labs:</strong> Active TryHackMe practitioner running red-team scenarios, digital forensics exercises, and Linux security automation.</p>
                 </div>
             </div>
         </section>
@@ -111,7 +109,7 @@
             <div class="footer-copy">
                 <p class="footer-command"><span class="prompt"></span><span class="cmd">cat ~/.identity</span></p>
                 <h2 class="footer-title">Dhiyan Muhammed M P</h2>
-                <p class="footer-role">Cybersecurity Professional and Backend Developer</p>
+                <p class="footer-role">Security Engineer &amp; MSc Data Science Student · Kochi, India</p>
                 <p class="footer-tagline">breaking things ethically</p>
             </div>
             <span class="availability-badge">Available for engagements</span>
@@ -147,9 +145,9 @@
         </div>
     </footer>
 
-    <script src="matrix.js"></script>
-    <script src="terminal.js?v=20261111"></script>
-    <script src="cyber.js?v=20261111"></script>
+    <script src="terminal.js?v=20261220i"></script>
+    <script src="cyber.js?v=20261220m"></script>
+    <script type="module" src="spaceship-decks.js?v=20261220m"></script>
 </body>
 
 </html>

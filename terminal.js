@@ -16,7 +16,7 @@ const PAGE_MAP = Object.freeze({
     contact: "contact.html"
 });
 
-const COMMANDS = Object.freeze(["help", "ls", "cd", "whoami", "date", "clear"]);
+const COMMANDS = Object.freeze(["help", "ls", "cd", "whoami", "neofetch", "supernova", "blackhole", "gravity", "mass", "temp", "pet", "flip", "scan", "sleep", "lamp", "date", "clear"]);
 const CD_ALIASES = Object.freeze(["~", "/", ".."]);
 const MAX_COMMAND_LENGTH = 200;
 
@@ -136,23 +136,73 @@ function setStoredTheme(theme) {
 
 function initializeTerminal() {
     const mainTerminal = document.querySelector("#identity") || document.querySelector("main .terminal-window");
-    if (!mainTerminal || mainTerminal.querySelector(".interactive-terminal")) {
-        return;
+    if (mainTerminal && !mainTerminal.querySelector(".interactive-terminal")) {
+        cleanupLegacyCursors(mainTerminal);
+        mountTerminalInstance(mainTerminal);
     }
 
-    cleanupLegacyCursors(mainTerminal);
+    const modal = document.getElementById("terminal-modal");
+    const modalMount = document.getElementById("terminal-modal-mount");
+    if (modal && modalMount && !modalMount.querySelector(".interactive-terminal")) {
+        const modalUI = mountTerminalInstance(modalMount);
+        const openModal = () => {
+            modal.classList.add("is-open");
+            modal.setAttribute("aria-hidden", "false");
+            window.setTimeout(() => modalUI.input.focus(), 40);
+        };
+        const closeModal = () => {
+            modal.classList.remove("is-open");
+            modal.setAttribute("aria-hidden", "true");
+        };
 
+        document.addEventListener("open-terminal-modal", openModal);
+        document.querySelectorAll("[data-open-terminal]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                openModal();
+            });
+        });
+        modal.querySelector("[data-close-terminal]")?.addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.classList.contains("is-open")) {
+                closeModal();
+            } else if (e.key === "`" && !e.target.closest("input, textarea")) {
+                e.preventDefault();
+                if (modal.classList.contains("is-open")) closeModal();
+                else openModal();
+            }
+        });
+    }
+}
+
+function mountTerminalInstance(hostElement) {
     const terminalUI = buildTerminalUI();
-    mainTerminal.appendChild(terminalUI.container);
+    hostElement.appendChild(terminalUI.container);
 
     const currentPage = getCurrentPage();
     const history = [];
     let historyIndex = -1;
 
-    mainTerminal.addEventListener("click", () => {
+    hostElement.addEventListener("click", (event) => {
+        if (event.target.closest(".term-chip, .modal-close-btn")) {
+            return;
+        }
         if (window.getSelection().toString() === "") {
             terminalUI.input.focus();
         }
+    });
+
+    terminalUI.quickBar.addEventListener("click", (event) => {
+        const chip = event.target.closest(".term-chip");
+        if (!chip) return;
+        const cmd = chip.dataset.cmd || "";
+        if (!cmd) return;
+        terminalUI.input.value = cmd;
+        handleEnter();
+        terminalUI.input.focus();
     });
 
     terminalUI.input.addEventListener("keydown", (event) => {
@@ -235,14 +285,117 @@ function initializeTerminal() {
             case "help":
                 appendOutput(terminalUI.historyContainer, [
                     "Available commands:",
-                    "  help           Show command list",
-                    "  ls             List site directories",
-                    "  cd <dir>       Navigate to page (home/about/projects/certs/contact)",
-                    "  whoami         Show current user",
-                    "  date           Show local date and time",
-                    "  clear          Clear terminal output",
-                    "Tips: Use TAB for autocomplete and arrows for command history."
+                    "  help                    Show command list",
+                    "  neofetch                Display developer profile & stack",
+                    "  supernova               Detonate a 10^44 J supernova shockwave",
+                    "  blackhole               Jump to the gravitationally lensed singularity",
+                    "  gravity <0.2-2.5>       Bend gravitational lensing & dust pull",
+                    "  mass <0.5-2.0>          Scale stellar & event-horizon mass",
+                    "  temp <cyber|plasma|ember> Shift universe blackbody spectrum",
+                    "  flip / pet / sleep      Command the roaming 3D Cyber-Cat",
+                    "  scan / lamp             Run perimeter pulse or toggle holo-lamp",
+                    "  ls / cd <dir>           Navigate pages (home/about/projects/certs/contact)",
+                    "  whoami / date / clear   System utilities",
+                    "Tips: Press ` anytime for overlay shell, TAB for autocomplete."
                 ]);
+                break;
+            case "supernova":
+                if (!document.getElementById("cyber-world")) {
+                    appendOutput(terminalUI.historyContainer, ["[INFO] Cosmic engine runs on /home — run 'cd home' to detonate!"]);
+                    break;
+                }
+                document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "supernova" } }));
+                appendOutput(terminalUI.historyContainer, ["[✦ SUPERNOVA] Core collapse triggered — 10^44 J shockwave expanding."]);
+                break;
+            case "blackhole":
+                if (!document.getElementById("cyber-world")) {
+                    appendOutput(terminalUI.historyContainer, ["[INFO] Cosmic engine runs on /home — run 'cd home' to enter singularity!"]);
+                    break;
+                }
+                document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "blackhole" } }));
+                appendOutput(terminalUI.historyContainer, ["[◉ SINGULARITY] Event horizon engaged — gravitational lensing active."]);
+                break;
+            case "gravity": {
+                const g = parseFloat(args[1]);
+                if (Number.isNaN(g) || g < 0.2 || g > 2.5) {
+                    appendOutput(terminalUI.historyContainer, ["Usage: gravity <0.2 - 2.5> (e.g. gravity 2.2)"], true);
+                } else {
+                    document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "gravity", value: g } }));
+                    appendOutput(terminalUI.historyContainer, [`[+] Gravitational constant tuned to ${g.toFixed(2)} G.`]);
+                }
+                break;
+            }
+            case "mass": {
+                const m = parseFloat(args[1]);
+                if (Number.isNaN(m) || m < 0.5 || m > 2.0) {
+                    appendOutput(terminalUI.historyContainer, ["Usage: mass <0.5 - 2.0> (e.g. mass 1.6)"], true);
+                } else {
+                    document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "mass", value: m } }));
+                    appendOutput(terminalUI.historyContainer, [`[+] Stellar mass scaled to ${m.toFixed(2)} M☉.`]);
+                }
+                break;
+            }
+            case "temp": {
+                const mode = (args[1] || "").toLowerCase();
+                if (!["cyber", "plasma", "ember"].includes(mode)) {
+                    appendOutput(terminalUI.historyContainer, ["Usage: temp <cyber | plasma | ember>"], true);
+                } else {
+                    document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "temp", value: mode } }));
+                    appendOutput(terminalUI.historyContainer, [`[+] Shifted cosmic emission spectrum to '${mode}'.`]);
+                }
+                break;
+            }
+            case "neofetch":
+                appendOutput(terminalUI.historyContainer, [
+                    "root@dhiyan-stealth",
+                    "-------------------",
+                    "Role      : Security Engineer & MSc Data Science Student",
+                    "Current   : MSc Data Science @ CUSAT, Kochi, India",
+                    "Completed : BCA Honours in Cybersecurity (LPU, 2023-2026)",
+                    "Focus     : Post-Quantum Crypto · API Security · ML · FastAPI · C",
+                    "3D World  : Hologram Stealth + Roaming Cyber-Cat (Three.js r170)",
+                    "Status    : Open to opportunities & collaborations"
+                ]);
+                break;
+            case "pet":
+                if (!document.getElementById("cyber-world")) {
+                    appendOutput(terminalUI.historyContainer, ["[INFO] 3D Cyber-Cat lives on /home — run 'cd home' to interact!"]);
+                    break;
+                }
+                document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "pet" } }));
+                appendOutput(terminalUI.historyContainer, ["[CYBER-CAT] Purring at 60fps... visor glow nominal."]);
+                break;
+            case "flip":
+                if (!document.getElementById("cyber-world")) {
+                    appendOutput(terminalUI.historyContainer, ["[INFO] 3D Cyber-Cat lives on /home — run 'cd home' to interact!"]);
+                    break;
+                }
+                document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "flip" } }));
+                appendOutput(terminalUI.historyContainer, ["[CYBER-CAT] Executed 360° zero-gravity holo-backflip!"]);
+                break;
+            case "scan":
+                document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "scan" } }));
+                appendOutput(terminalUI.historyContainer, [
+                    "[*] Running holographic perimeter scan...",
+                    "[+] TLS 1.3 / Strict CSP / Hardened FastAPI verified.",
+                    "[+] 0 critical vulnerabilities found."
+                ]);
+                break;
+            case "sleep":
+                if (!document.getElementById("cyber-world")) {
+                    appendOutput(terminalUI.historyContainer, ["[INFO] 3D Cyber-Cat lives on /home — run 'cd home' to interact!"]);
+                    break;
+                }
+                document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "sleep" } }));
+                appendOutput(terminalUI.historyContainer, ["[CYBER-CAT] Entering low-power sleep mode... zzz"]);
+                break;
+            case "lamp":
+                if (!document.getElementById("cyber-world")) {
+                    appendOutput(terminalUI.historyContainer, ["[INFO] 3D Holo-Desk lives on /home — run 'cd home' to toggle the lamp!"]);
+                    break;
+                }
+                document.dispatchEvent(new CustomEvent("cyber-command", { detail: { action: "lamp" } }));
+                appendOutput(terminalUI.historyContainer, ["[+] Cycled 3D holographic desk lamp mode."]);
                 break;
             case "ls":
                 appendOutput(terminalUI.historyContainer, [
@@ -300,6 +453,8 @@ function initializeTerminal() {
         document.body.classList.add("fade-out");
         window.setTimeout(() => window.location.assign(PAGE_MAP[normalized]), 280);
     }
+
+    return terminalUI;
 }
 
 function cleanupLegacyCursors(mainTerminal) {
@@ -345,9 +500,27 @@ function buildTerminalUI() {
     const cursor = document.createElement("span");
     cursor.className = "cursor active-cursor";
 
+    const has3D = Boolean(document.getElementById("cyber-world"));
+    const quickBar = document.createElement("div");
+    quickBar.className = "term-quick-bar";
+    quickBar.setAttribute("aria-label", "Quick terminal commands");
+    const chips = has3D
+        ? ["neofetch", "supernova", "blackhole", "temp ember", "temp cyber", "flip", "pet", "help"]
+        : ["neofetch", "ls", "cd home", "cd about", "cd projects", "cd certs", "cd contact", "help"];
+    chips.forEach((cmd) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "term-chip";
+        btn.dataset.cmd = cmd;
+        btn.textContent = cmd;
+        quickBar.appendChild(btn);
+    });
+
     const helper = document.createElement("div");
     helper.className = "helper-text";
-    helper.textContent = "[Hint: Type commands or use the floating island nav]";
+    helper.textContent = has3D
+        ? "[Hint: Try 'supernova', 'blackhole', 'gravity 2.2', 'temp ember', 'flip', or press ` for overlay]"
+        : "[Hint: Type commands or click chips — try 'neofetch', 'ls', or 'cd home']";
 
     commandLine.appendChild(prompt);
     commandLine.appendChild(input);
@@ -355,12 +528,14 @@ function buildTerminalUI() {
 
     container.appendChild(historyContainer);
     container.appendChild(commandLine);
+    container.appendChild(quickBar);
     container.appendChild(helper);
 
     return {
         container,
         historyContainer,
-        input
+        input,
+        quickBar
     };
 }
 

@@ -8,57 +8,69 @@
         content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <title>Dhiyan Muhammed | Home</title>
+    <title>Dhiyan Muhammed | Security Engineer &amp; MSc Data Science</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="cyber.css?v=20261111">
-    <meta name="description" content="Dhiyan Muhammed M P — cybersecurity professional and backend developer. Explore security projects, technical skills, and an interactive command terminal.">
+    <link rel="stylesheet" href="cyber.css?v=20261220m">
+    <meta name="description" content="Dhiyan Muhammed M P — Security Engineer & MSc Data Science student at CUSAT (Kochi, India). Completed BCA Honours in Cybersecurity.">
 </head>
 
 <body class="page-home">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <canvas id="matrix" aria-hidden="true"></canvas>
+    <canvas id="cyber-world" aria-hidden="true"></canvas>
+    <div id="world-tooltip" class="world-tooltip" aria-hidden="true"></div>
+    <div id="cat-bubble" class="cat-bubble" aria-live="polite"></div>
+
+    <div class="cosmic-telemetry" aria-hidden="true">
+        <strong id="cosmic-epoch">I · NEBULA GENESIS</strong>
+        <span class="sep">/</span>
+        <span id="cosmic-readout">Z: -0.00 LY · 24,600 K</span>
+        <span class="sep sep-hide">/</span>
+        <span id="cosmic-metric">ρ = 1.4e-21 g/cm³</span>
+    </div>
+
+    <nav class="depth-rail" aria-label="Cosmic depth waypoints">
+        <button type="button" class="depth-dot is-active" data-depth-jump="0.0" aria-label="Phase I Nebula"><span>I · NEBULA</span><i></i></button>
+        <button type="button" class="depth-dot" data-depth-jump="0.22" aria-label="Phase II Collapse"><span>II · COLLAPSE</span><i></i></button>
+        <button type="button" class="depth-dot" data-depth-jump="0.44" aria-label="Phase III Star"><span>III · STAR</span><i></i></button>
+        <button type="button" class="depth-dot" data-depth-jump="0.62" aria-label="Phase IV Supernova"><span>IV · SUPERNOVA</span><i></i></button>
+        <button type="button" class="depth-dot" data-depth-jump="0.78" aria-label="Phase V Horizon"><span>V · HORIZON</span><i></i></button>
+        <button type="button" class="depth-dot" data-depth-jump="0.96" aria-label="Phase VI Rebirth"><span>VI · REBIRTH</span><i></i></button>
+    </nav>
 
     <header class="site-header">
         <div class="dynamic-island" data-island>
-            <a href="index.html" class="island-brand">[DHIYAN]</a>
+            <a href="index.html" class="island-brand">DHIYAN</a>
 
             <nav id="siteNav" class="site-nav" aria-label="Primary">
                 <a href="index.html" class="nav-link active" aria-label="Home">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
                         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                         <polyline points="9 22 9 12 15 12 15 22"></polyline>
                     </svg>
                     <span>Home</span>
                 </a>
                 <a href="about.html" class="nav-link" aria-label="About">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
                         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                     <span>About</span>
                 </a>
                 <a href="projects.html" class="nav-link" aria-label="Projects">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                     </svg>
                     <span>Projects</span>
                 </a>
                 <a href="certs.html" class="nav-link" aria-label="Certificates">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="nav-icon">
-                        <path
-                            d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z">
-                        </path>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+                        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
                         <path d="m9 12 2 2 4-4"></path>
                     </svg>
                     <span>Certs</span>
                 </a>
                 <a href="contact.html" class="nav-link" aria-label="Contact">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
                         <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                     </svg>
@@ -67,199 +79,375 @@
             </nav>
 
             <div class="nav-utilities">
-                <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme mode">Mode</button>
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme mode">Light Mode</button>
                 <a href="cv.pdf" class="cv-btn" download>Download CV</a>
             </div>
         </div>
     </header>
 
     <main id="main-content">
-        <section class="cyber-hero" aria-labelledby="cyber-title">
-            <div class="hero-eyebrow"><span><i class="status-dot"></i> CYBERSECURITY / BACKEND ENGINEERING</span><span>PORTFOLIO — 2026</span></div>
-            <h1 id="cyber-title" class="mega-name">DHIYAN<span class="name-period">.</span></h1>
-            <div class="story-track" id="core-story">
-            <div class="hero-stage">
-                <div class="hero-statement">
-                    <p class="eyebrow">THINK LIKE AN ATTACKER. BUILD LIKE AN ENGINEER.</p>
-                    <h2>Break the pattern.<br>Secure the <em>future.</em></h2>
-                    <p class="stage-description">I'm Dhiyan Muhammed M P. I explore vulnerabilities, engineer resilient backends, and turn curiosity into secure systems.</p>
-                    <div class="hero-actions"><a class="primary-action" href="projects.html">Explore my work <span>↗</span></a><a class="text-action" href="#identity">Open terminal <span>↓</span></a></div>
-                    <div class="availability-line"><i class="status-dot"></i> Open to opportunities & collaborations</div>
+        <!-- HERO: Developer Intro + Interactive 3D Cozy Workstation -->
+        <section class="portfolio-hero" aria-labelledby="hero-name">
+            <div class="hero-intro">
+                <div class="availability-pill"><i class="status-dot"></i> Available for internships, roles &amp; collaborations</div>
+                <p class="hero-greeting">// hi, i'm</p>
+                <h1 id="hero-name">Dhiyan Muhammed<span>.</span></h1>
+                <p class="hero-role">Security Engineer &amp; MSc Data Science Student</p>
+                <p class="hero-summary">
+                    MSc Data Science student at CUSAT (Kochi, India) with a completed BCA Honours in Cybersecurity. I research post-quantum cryptography &amp; API security, build low-level C servers, and ship ML-powered security tools.
+                </p>
+                <div class="hero-cta-row">
+                    <a class="btn-primary" href="#projects">View Projects <span>↗</span></a>
+                    <button class="btn-secondary" type="button" data-open-terminal>&gt;_ Launch Terminal</button>
                 </div>
-                <div class="core-scene">
-                    <div class="scene-grid" aria-hidden="true"></div>
-                    <canvas id="security-core" aria-hidden="true"></canvas>
-                    <div class="core-label"><span id="core-phase">FIG. 01 / SECURITY CORE</span><span class="core-coordinate">[ X · Y · Z ]</span></div>
-                    <button class="motion-control" id="motion-control" type="button" aria-pressed="false" aria-label="Pause 3D animation">Pause motion <span>Ⅱ</span></button>
-                    <span class="scene-caption" id="story-caption">ONE CORE. MANY POSSIBILITIES.</span>
-                    <div class="story-progress" aria-hidden="true"><span></span></div>
+                <div class="hero-socials">
+                    <a href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/dhiyan-muhammed-m-p" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <a href="mailto:dhiyanmuhammed321@gmail.com">Email ↗</a>
+                    <a href="cv.pdf" download>Resume.pdf ↓</a>
                 </div>
             </div>
+
+            <div class="hero-open-space" aria-hidden="true">
+                <span class="open-space-hint">Scroll through Cosmic Time · Click Holo-Monitor for Shell &gt;_ · Click Cyber-Cat</span>
             </div>
-            <div class="hero-bottom"><span>01 / EXPLORE THE SYSTEM</span><span>SCROLL TO DISCOVER ↓</span></div>
         </section>
-        <div class="stack-ribbon" aria-label="Core technologies"><span>PYTHON</span><b>✳</b><span>FASTAPI</span><b>✳</b><span>LINUX</span><b>✳</b><span>API SECURITY</span><b>✳</b><span>PENTESTING</span></div>
-        <div class="section-heading"><div><p class="eyebrow">02 / SELECTED WORK</p><h2>Built to solve. Designed to defend.</h2></div><a class="text-action" href="projects.html">All projects ↗</a></div>
-        <section class="terminal-window projects-window" data-reveal>
-            <div class="terminal-header">
-                <span class="prompt"></span><span class="cmd">ls -la /portfolio/projects</span>
+
+        <!-- ABOUT & FOCUS PILLARS -->
+        <section id="about" aria-labelledby="about-heading" data-reveal>
+            <div class="section-head">
+                <div>
+                    <p class="section-label">01 / ABOUT ME</p>
+                    <h2 id="about-heading">Think like an attacker. Build like an engineer.</h2>
+                </div>
+                <a class="text-action" href="about.html">Read full story ↗</a>
             </div>
-            <div class="project-grid">
-                <article class="card project-card card-accent-blue">
-                    <div class="project-art" aria-hidden="true"><svg viewBox="0 0 300 180"><path d="M150 28 215 52v46c0 31-32 52-65 66-33-14-65-35-65-66V52Z"/><path d="m120 93 20 20 42-44"/><circle cx="150" cy="95" r="77"/></svg></div><h3 class="card-title">AI Shield</h3>
-                    <p class="card-description">Engineered a security extension designed to detect AI-generated content
-                        and actively block phishing attempts in real time.</p>
-                    <div class="tag-list">
-                        <span class="tag-pill">Browser Extension</span>
-                        <span class="tag-pill">Cybersecurity</span>
+            <div class="about-grid">
+                <div class="about-story spotlight-card">
+                    <p class="about-lead">I'm <strong>Dhiyan Muhammed M P</strong>, a Security Engineer currently pursuing my <strong>MSc in Data Science at CUSAT (Kochi, India)</strong> after completing my <strong>BCA Honours in Cybersecurity</strong> at Lovely Professional University.</p>
+                    <p class="about-body">My work bridges offensive security, applied machine learning, and systems engineering—from writing raw POSIX socket servers in C and SHA-256 integrity monitors to shipping FastAPI backends and real-time AI phishing detection extensions.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">CUSAT</span>
+                            <span class="stat-label">MSc Data Science</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">05</span>
+                            <span class="stat-label">Certifications</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">BCA</span>
+                            <span class="stat-label">Hons · Completed</span>
+                        </div>
                     </div>
-                    <a href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer"
-                        class="terminal-button">[View Code]</a>
+                </div>
+                <div class="focus-pillars">
+                    <article class="pillar-card spotlight-card">
+                        <span class="pillar-num">01</span>
+                        <div>
+                            <h3>Offensive &amp; API Security</h3>
+                            <p>Vulnerability discovery, penetration testing workflows, and hardening web &amp; API surfaces against real-world threats.</p>
+                        </div>
+                    </article>
+                    <article class="pillar-card spotlight-card">
+                        <span class="pillar-num">02</span>
+                        <div>
+                            <h3>Backend &amp; Systems Engineering</h3>
+                            <p>Architecting fast Python/FastAPI services, structured SQL data layers, and raw POSIX socket servers in C.</p>
+                        </div>
+                    </article>
+                    <article class="pillar-card spotlight-card">
+                        <span class="pillar-num">03</span>
+                        <div>
+                            <h3>Forensics &amp; Security Automation</h3>
+                            <p>Endpoint auditing, SHA-256 integrity baselining, log analysis, and Linux automation tooling.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELECTED PROJECTS -->
+        <section id="projects" aria-labelledby="projects-heading" data-reveal>
+            <div class="section-head">
+                <div>
+                    <p class="section-label">02 / SELECTED WORK</p>
+                    <h2 id="projects-heading">Built to solve. Designed to defend.</h2>
+                </div>
+                <a class="text-action" href="projects.html">All projects ↗</a>
+            </div>
+            <div class="portfolio-projects-grid">
+                <a class="repo-card spotlight-card" href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer">
+                    <div class="repo-card-top">
+                        <span class="project-kicker">01 / BROWSER SECURITY</span>
+                        <span class="repo-lang"><i></i>Python · JS</span>
+                    </div>
+                    <h3>AI Shield</h3>
+                    <p>Real-time browser security extension backed by FastAPI and ML models to detect AI-generated deceptive content and actively block phishing attempts.</p>
+                    <div class="repo-tags">
+                        <span>FastAPI</span>
+                        <span>Cybersecurity</span>
+                        <span>ML</span>
+                        <span>Extension</span>
+                    </div>
+                    <span class="project-cta">View Repository ↗</span>
+                </a>
+
+                <a class="repo-card spotlight-card" href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer">
+                    <div class="repo-card-top">
+                        <span class="project-kicker">02 / SYSTEMS &amp; NETWORKING</span>
+                        <span class="repo-lang"><i></i>C</span>
+                    </div>
+                    <h3>C-HTTP-Server</h3>
+                    <p>Zero-dependency HTTP/1.1 server built from scratch over raw POSIX sockets to master TCP handshakes, request parsing, and low-level concurrency.</p>
+                    <div class="repo-tags">
+                        <span>C</span>
+                        <span>POSIX Sockets</span>
+                        <span>HTTP/1.1</span>
+                        <span>Linux</span>
+                    </div>
+                    <span class="project-cta">View Repository ↗</span>
+                </a>
+
+                <a class="repo-card spotlight-card" href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer">
+                    <div class="repo-card-top">
+                        <span class="project-kicker">03 / BLUE TEAM UTILITY</span>
+                        <span class="repo-lang"><i></i>Python</span>
+                    </div>
+                    <h3>File Integrity Monitor</h3>
+                    <p>Cryptographic file baselining and tamper-detection utility that continuously verifies critical system files using SHA-256 digests and JSON snapshots.</p>
+                    <div class="repo-tags">
+                        <span>Python</span>
+                        <span>SHA-256</span>
+                        <span>Blue Team</span>
+                        <span>Automation</span>
+                    </div>
+                    <span class="project-cta">View Repository ↗</span>
+                </a>
+
+                <a class="repo-card spotlight-card" href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer">
+                    <div class="repo-card-top">
+                        <span class="project-kicker">04 / SECURITY LABS &amp; DB</span>
+                        <span class="repo-lang"><i></i>Python · MySQL</span>
+                    </div>
+                    <h3>Keystroke Auditor &amp; Secure ATM</h3>
+                    <p>Controlled OS-level keyboard hook auditing utility for isolated red-team labs, plus a financial CLI refactored from flat files to a hardened MySQL schema.</p>
+                    <div class="repo-tags">
+                        <span>Python</span>
+                        <span>MySQL</span>
+                        <span>OS Hooks</span>
+                        <span>Backend</span>
+                    </div>
+                    <span class="project-cta">View Repository ↗</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- TECH STACK BENTO -->
+        <section aria-labelledby="stack-heading" data-reveal>
+            <div class="section-head">
+                <div>
+                    <p class="section-label">03 / TECHNICAL STACK</p>
+                    <h2 id="stack-heading">Tools &amp; Technologies</h2>
+                </div>
+            </div>
+            <div class="stack-bento">
+                <div class="stack-card">
+                    <h3>Languages</h3>
+                    <div class="stack-pills">
+                        <span>Python</span>
+                        <span>C / C++</span>
+                        <span>JavaScript</span>
+                        <span>PHP</span>
+                        <span>SQL</span>
+                    </div>
+                </div>
+                <div class="stack-card">
+                    <h3>Backend &amp; Cloud</h3>
+                    <div class="stack-pills">
+                        <span>FastAPI</span>
+                        <span>AWS</span>
+                        <span>Docker</span>
+                        <span>PostgreSQL</span>
+                        <span>MySQL</span>
+                    </div>
+                </div>
+                <div class="stack-card">
+                    <h3>Security &amp; Forensics</h3>
+                    <div class="stack-pills">
+                        <span>Kali Linux</span>
+                        <span>Burp Suite</span>
+                        <span>Wireshark</span>
+                        <span>API Security</span>
+                        <span>Pentesting</span>
+                    </div>
+                </div>
+                <div class="stack-card">
+                    <h3>Systems</h3>
+                    <div class="stack-pills">
+                        <span>Linux</span>
+                        <span>Git</span>
+                        <span>Bash</span>
+                        <span>Selenium</span>
+                        <span>Kubernetes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE COMMAND TERMINAL -->
+        <section aria-labelledby="terminal-heading" data-reveal>
+            <div class="section-head">
+                <div>
+                    <p class="section-label">04 / INTERACTIVE SHELL</p>
+                    <h2 id="terminal-heading">Command Terminal</h2>
+                </div>
+            </div>
+
+            <div class="terminal-window hero-window" id="identity" aria-label="Profile and interactive terminal">
+                <div class="terminal-header">
+                    <span class="terminal-header-left">
+                        <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span>root@dhiyan-stealth:~ — System Time: <span id="time"></span></span>
+                    </span>
+                </div>
+
+                <div class="hero-grid">
+                    <div class="hero-visual">
+                        <div class="profile-container">
+                            <img src="profile.jpg" alt="Dhiyan Muhammed" class="profile-img" id="profileImage">
+                        </div>
+                    </div>
+
+                    <div class="hero-copy">
+                        <p class="hero-command"><span class="prompt"></span><span class="cmd">whoami --verbose</span></p>
+                        <h3 class="hero-title">DHIYAN MUHAMMED M P</h3>
+                        <p class="hero-role-line"><span id="typedRole" data-role="Security Engineer & MSc Data Science Student @ CUSAT"></span><span class="typing-caret" aria-hidden="true"></span></p>
+                        <p class="hero-bio">Try typing <strong>supernova</strong>, <strong>blackhole</strong>, <strong>gravity 2.2</strong>, <strong>temp ember</strong>, or <strong>flip</strong> — the shell bends the live universe &amp; 3D Cyber-Cat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VERIFIED CERTIFICATIONS -->
+        <section aria-labelledby="certs-heading" data-reveal>
+            <div class="section-head">
+                <div>
+                    <p class="section-label">05 / CREDENTIALS &amp; EDUCATION</p>
+                    <h2 id="certs-heading">Verified Knowledge</h2>
+                </div>
+                <a class="text-action" href="certs.html">All credentials ↗</a>
+            </div>
+            <div class="credential-grid">
+                <article class="credential-tile">
+                    <span class="credential-index">01 / GOOGLE</span>
+                    <h3>Cybersecurity with Python</h3>
+                    <p>Security automation, scripting, and log analysis.</p>
+                    <a href="https://www.coursera.org/account/accomplishments/records/M99UVMAL1XR4" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
                 </article>
-
-                <article class="card project-card card-accent-red">
-                    <div class="project-art" aria-hidden="true"><svg viewBox="0 0 300 180"><rect x="45" y="45" width="210" height="95" rx="5"/><path d="M65 67h170M65 87h170M65 107h170M90 57v61m30-61v61m30-61v61m30-61v61m30-61v61M105 128h90"/></svg></div><h3 class="card-title">Keystroke Auditor</h3>
-                    <p class="card-description">Built a controlled keyboard event audit utility to study interception
-                        patterns and OS-level hook behavior in isolated environments.</p>
-                    <div class="tag-list">
-                        <span class="tag-pill">Python</span>
-                        <span class="tag-pill">Input Monitoring</span>
-                    </div>
-                    <a href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer"
-                        class="terminal-button">[View Code]</a>
+                <article class="credential-tile">
+                    <span class="credential-index">02 / QUICK HEAL</span>
+                    <h3>Digital Forensic Investigator</h3>
+                    <p>Endpoint forensics, evidence acquisition, and analysis.</p>
+                    <a href="https://lms.quickhealacademy.com/certificates/verification?id=LPU-0000-807073" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
                 </article>
-
-                <article class="card project-card card-accent-amber">
-                    <div class="project-art" aria-hidden="true"><svg viewBox="0 0 300 180"><ellipse cx="150" cy="45" rx="69" ry="22"/><path d="M81 45v88c0 30 138 30 138 0V45M81 89c0 30 138 30 138 0"/><path d="m134 97 12 12 25-26"/></svg></div><h3 class="card-title">Secure ATM Interface</h3>
-                    <p class="card-description">Built a command-line financial system interface and refactored storage
-                        from flat files to a relational database design.</p>
-                    <div class="tag-list">
-                        <span class="tag-pill">Python</span>
-                        <span class="tag-pill">MySQL</span>
-                    </div>
-                    <a href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer"
-                        class="terminal-button">[View Code]</a>
+                <article class="credential-tile">
+                    <span class="credential-index">03 / COMPTIA</span>
+                    <h3>Network+</h3>
+                    <p>Network architecture, hardening, and troubleshooting.</p>
+                    <a href="https://www.credly.com/badges/95301a7b-1e96-40e2-8e36-96d5e8138237/linked_in_profile" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
                 </article>
             </div>
-        </section>
-
-        <section class="skill-network" aria-labelledby="network-title"><p class="eyebrow">CONNECTED KNOWLEDGE</p><h2 id="network-title">Tools become systems.</h2><div class="network-nodes" aria-label="Explore my technologies"></div><p class="network-detail" aria-live="polite">Select a technology to explore its place in my toolkit.</p></section>
-        <div class="section-heading"><div><p class="eyebrow">01 / THE OPERATOR</p><h2>Curiosity. With a command line.</h2></div><a class="text-action" href="about.html">About me ↗</a></div>
-
-        <section class="terminal-window hero-window" id="identity" aria-label="Profile and interactive terminal" data-reveal>
-            <div class="terminal-header">
-                System Time: <span id="time"></span> | User: root | Access Level: Administrator
-            </div>
-
-            <div class="hero-grid">
-                <div class="hero-visual">
-                    <div class="profile-container profile-orb">
-                        <img src="profile.jpg" alt="Dhiyan Muhammed" class="profile-img" id="profileImage">
-                    </div>
+            <div class="edu-strip spotlight-card">
+                <div>
+                    <span class="credential-index">EDUCATION · CURRENT &amp; COMPLETED</span>
+                    <h3>MSc in Data Science — CUSAT, Kochi (2026 – Present)</h3>
+                    <p>Completed BCA Honours in Cybersecurity — Lovely Professional University (2023 – 2026)</p>
                 </div>
-
-                <div class="hero-copy">
-                    <p class="hero-command"><span class="prompt"></span><span class="cmd">whoami --verbose</span></p>
-                    <h2 class="hero-title">DHIYAN MUHAMMED M P</h2>
-                    <p class="hero-role-line"><span id="typedRole"
-                            data-role="Cybersecurity Professional and Backend Developer"></span><span
-                            class="typing-caret" aria-hidden="true"></span></p>
-                    <p class="hero-bio">Penetration testing, API security, and robust backend systems.</p>
-                    <div class="hero-meta-grid">
-                        <p><span class="meta-label">Status:</span> BCA Student at Lovely Professional University (Class
-                            of 2026)</p>
-                        <p><span class="meta-label">Objective:</span> Penetration testing, API security, and robust
-                            backend systems.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="stack-shell">
-                <p class="section-command"><span class="prompt"></span><span class="cmd">cat ./core_stack.txt</span></p>
-                <div class="terminal-only-skills stack-list">
-                    <p>[+] <strong>Languages:</strong> Python, JavaScript, HTML, PHP</p>
-                    <p>[+] <strong>Cloud & API:</strong> AWS, FastAPI</p>
-                    <p>[+] <strong>Systems & Tools:</strong> Linux, Selenium/Scalanium</p>
-                    <p>[+] <strong>Security Focus:</strong> Pentesting, Cybersecurity Tools</p>
-                </div>
+                <span class="edu-badge">Published Review Paper · Zenodo 2026</span>
             </div>
         </section>
 
-        <div class="section-heading" id="credentials-heading"><div><p class="eyebrow">03 / VERIFIED KNOWLEDGE</p><h2>Curiosity, backed by practice.</h2></div><a class="text-action" href="certs.html">All credentials ↗</a></div>
-        <section class="credential-grid" aria-label="Certifications">
-            <article class="credential-tile"><span class="credential-index">01 / GOOGLE</span><h3>Cybersecurity<br>with Python</h3><p>Security automation & log analysis</p><a href="https://www.coursera.org/account/accomplishments/records/M99UVMAL1XR4" target="_blank" rel="noopener noreferrer">Verify credential ↗</a></article>
-            <article class="credential-tile"><span class="credential-index">02 / QUICK HEAL</span><h3>Digital Forensic<br>Investigator</h3><p>Forensics & endpoint security</p><a href="https://lms.quickhealacademy.com/certificates/verification?id=LPU-0000-807073" target="_blank" rel="noopener noreferrer">Verify credential ↗</a></article>
-            <article class="credential-tile"><span class="credential-index">03 / COMPTIA</span><h3>Network+</h3><p>Network implementation & troubleshooting</p><a href="https://www.credly.com/badges/95301a7b-1e96-40e2-8e36-96d5e8138237/linked_in_profile" target="_blank" rel="noopener noreferrer">Verify credential ↗</a></article>
-        </section>
-
-        <section class="terminal-window contact-window" data-reveal>
-            <div class="terminal-header">
-                <span class="prompt"></span><span class="cmd">./establish_connection.sh --secure</span>
+        <!-- CONTACT BANNER -->
+        <section class="contact-banner spotlight-card" data-reveal>
+            <div>
+                <p class="section-label">06 / GET IN TOUCH</p>
+                <h2>Let's build something secure together.</h2>
+                <p>Open for cybersecurity internships, backend engineering roles, freelance projects, or chatting about low-level systems.</p>
             </div>
-            <div class="return-core" aria-hidden="true"><span>DHIYAN</span></div>
-            <div class="contact-area">
-                <div class="contact-copy">
-                    <h2 class="contact-title">Let's build secure systems together.</h2>
-                    <p class="contact-desc">Currently open for new opportunities, freelance engagements, or casual chats
-                        about cybersecurity and software engineering.</p>
-                </div>
-                <div class="contact-actions">
-                    <a href="mailto:dhiyanmuhammed321@gmail.com" class="cv-btn contact-primary">Initiate Handshake</a>
-                    <a href="https://www.linkedin.com/in/dhiyan-muhammed-m-p" target="_blank" rel="noopener noreferrer"
-                        class="terminal-button">View LinkedIn Node</a>
-                </div>
+            <div class="contact-actions">
+                <a href="mailto:dhiyanmuhammed321@gmail.com" class="btn-primary">Initiate Handshake ↗</a>
+                <a href="https://www.linkedin.com/in/dhiyan-muhammed-m-p" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn ↗</a>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer" data-reveal>
+    <footer class="site-footer">
         <div class="footer-shell">
             <div class="footer-copy">
-                <p class="footer-command"><span class="prompt"></span><span class="cmd">cat ~/.identity</span></p>
+                <p class="footer-command">$ cat ~/.identity — breaking things ethically</p>
                 <h2 class="footer-title">Dhiyan Muhammed M P</h2>
-                <p class="footer-role">Cybersecurity Professional and Backend Developer</p>
-                <p class="footer-tagline">breaking things ethically</p>
+                <p class="footer-role">Security Engineer &amp; MSc Data Science Student · Kochi, India</p>
             </div>
             <span class="availability-badge">Available for engagements</span>
         </div>
-
         <div class="footer-links" aria-label="Social links">
-            <a href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer" class="social-button"
-                aria-label="GitHub">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.866-.014-1.699-2.782.605-3.369-1.343-3.369-1.343-.455-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.004.071 1.532 1.032 1.532 1.032.893 1.53 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.338-2.221-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.57 9.57 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.679.92.679 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.523 2 12 2Z">
-                    </path>
-                </svg>
-                <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/dhiyan-muhammed-m-p" target="_blank" rel="noopener noreferrer"
-                class="social-button" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        d="M6.94 8.5H3.56V19h3.38V8.5ZM5.25 3A1.97 1.97 0 0 0 3.28 4.97c0 1.09.88 1.97 1.94 1.97h.03c1.09 0 1.97-.88 1.97-1.97A1.97 1.97 0 0 0 5.25 3ZM20.72 12.2c0-3.17-1.69-4.64-3.95-4.64-1.82 0-2.63 1-3.08 1.7V8.5h-3.38c.04.5 0 10.5 0 10.5h3.38v-5.86c0-.31.02-.62.11-.84.25-.62.82-1.26 1.77-1.26 1.25 0 1.75.95 1.75 2.34V19H20.7l.02-6.8Z">
-                    </path>
-                </svg>
-                <span>LinkedIn</span>
-            </a>
-            <a href="mailto:dhiyanmuhammed321@gmail.com" class="social-button" aria-label="Email">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 2v.51l9 6.23 9-6.23V7l-8.43 5.84a1 1 0 0 1-1.14 0L3 7Z">
-                    </path>
-                </svg>
-                <span>Email</span>
-            </a>
+            <a href="https://github.com/DhiyanK" target="_blank" rel="noopener noreferrer" class="social-button">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/dhiyan-muhammed-m-p" target="_blank" rel="noopener noreferrer" class="social-button">LinkedIn ↗</a>
+            <a href="mailto:dhiyanmuhammed321@gmail.com" class="social-button">Email ↗</a>
+            <a href="cv.pdf" download class="social-button">Resume PDF ↓</a>
         </div>
     </footer>
 
-    <script src="matrix.js"></script>
+    <aside class="cosmic-lab" aria-label="Interactive cosmic physics controls">
+        <div id="cosmic-lab-panel" class="cosmic-lab-panel">
+            <div class="lab-title">
+                <span>THE LAST STAR // LAB</span>
+                <span>REAL-TIME GLSL</span>
+            </div>
+            <label class="lab-row">
+                <div class="lab-row-head"><span>GRAVITY</span><span id="lbl-gravity">1.0 G</span></div>
+                <input id="ctrl-gravity" type="range" min="0.2" max="2.5" step="0.05" value="1.0" class="cosmic-slider">
+            </label>
+            <label class="lab-row">
+                <div class="lab-row-head"><span>STELLAR MASS</span><span id="lbl-mass">1.0 M☉</span></div>
+                <input id="ctrl-mass" type="range" min="0.5" max="2.0" step="0.05" value="1.0" class="cosmic-slider">
+            </label>
+            <label class="lab-row">
+                <div class="lab-row-head"><span>SPECTRUM / TEMP</span><span id="lbl-temp">CYBER</span></div>
+                <input id="ctrl-temp" type="range" min="0" max="1" step="0.01" value="0.16" class="cosmic-slider">
+            </label>
+            <div class="lab-actions">
+                <button id="ctrl-supernova" type="button" class="lab-action-btn">✦ Supernova</button>
+                <button id="ctrl-singularity" type="button" class="lab-action-btn cyan">◉ Singularity</button>
+            </div>
+        </div>
+        <button id="cosmic-lab-toggle" class="cosmic-lab-toggle" type="button" aria-expanded="false" aria-controls="cosmic-lab-panel">
+            <span>✦</span> Cosmic Lab
+        </button>
+    </aside>
+
+    <button class="fab-terminal" type="button" data-open-terminal aria-label="Open Command Terminal overlay">
+        <span>&gt;_</span> Terminal
+    </button>
+
+    <div id="terminal-modal" class="terminal-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Interactive Command Terminal">
+        <div class="terminal-modal-box">
+            <div class="terminal-header">
+                <span class="terminal-header-left">
+                    <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>root@dhiyan-stealth:~ [HOLO-MONITOR SHELL]</span>
+                </span>
+                <button type="button" class="modal-close-btn" data-close-terminal>ESC ×</button>
+            </div>
+            <div id="terminal-modal-mount"></div>
+        </div>
+    </div>
+
     <script src="home.js"></script>
-    <script src="terminal.js?v=20261111"></script>
-    <script src="cyber.js?v=20261111"></script>
-    <script src="security-story.js?v=20261111"></script>
-    <script type="module" src="sculptural-core.js?v=20261111"></script>
-<script src="exhibition.js?v=20261111"></script>
+    <script src="terminal.js?v=20261220i"></script>
+    <script src="cyber.js?v=20261220m"></script>
+    <script type="module" src="cyber-world.js?v=20261220m"></script>
 </body>
 
 </html>
