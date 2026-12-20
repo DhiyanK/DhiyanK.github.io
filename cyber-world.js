@@ -59,7 +59,7 @@ const ACTS = [
     name: 'The Singularity Eye',
     scrollHint: 'RETURN TO HORIZON',
     popId: 'contact',
-    popLabel: '◎ Certs Museum · Dream CV · Contact',
+    popLabel: '◎ Certs Museum · Resume · Contact',
     metric: 'EVENT HORIZON · LOOP ∞',
   },
 ];
