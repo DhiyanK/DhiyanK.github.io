@@ -1275,13 +1275,21 @@ function initCyberWorld() {
     });
   }
 
-  // Act Jump Bars
+  // Act Jump Bars + Keyboard 1–5 Quick Warp
   actBars.forEach(btn => {
     btn.addEventListener('click', () => {
       const frac = parseFloat(btn.dataset.actJump || '0');
       const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       window.scrollTo({ top: maxS * frac, behavior: 'smooth' });
     });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (hasOpenModal() || e.target?.closest?.('input, textarea')) return;
+    if (e.key >= '1' && e.key <= '5') {
+      const targetBtn = actBars[Number(e.key) - 1];
+      if (targetBtn) targetBtn.click();
+    }
   });
 
   // Spatial Audio Toggle
